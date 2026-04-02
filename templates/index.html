@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MusiDownloader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" stroke="url(#lg1)" stroke-width="2"/>
+        <circle cx="20" cy="20" r="7" fill="url(#lg1)" opacity="0.3"/>
+        <circle cx="20" cy="20" r="3" fill="url(#lg1)"/>
+        <path d="M20 6 L20 13" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 27 L20 34" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M6 20 L13 20" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M27 20 L34 20" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M10.1 10.1 L15.2 15.2" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M24.8 24.8 L29.9 29.9" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M29.9 10.1 L24.8 15.2" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M15.2 24.8 L10.1 29.9" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00f5ff"/>
+            <stop offset="100%" stop-color="#7b2fff"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-main">MusiDownloader</span>
+      <span class="logo-sub">v2.0 · yt-dlp</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">MAIN</div>
+    <a class="nav-item active" data-view="dashboard" onclick="showView('dashboard')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+      </svg>
+      Dashboard
+    </a>
+    <a class="nav-item" data-view="search" onclick="showView('search')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      Search
+    </a>
+    <a class="nav-item" data-view="library" onclick="showView('library')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+      </svg>
+      Library
+      <span class="nav-badge" id="lib-badge">0</span>
+    </a>
+
+    <div class="nav-section-label">DOWNLOADS</div>
+    <a class="nav-item" data-view="queue" onclick="showView('queue')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Queue
+      <span class="nav-badge active-badge" id="queue-badge" style="display:none">0</span>
+    </a>
+    <a class="nav-item" data-view="history" onclick="showView('history')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </svg>
+      History
+    </a>
+    <a class="nav-item" data-view="url" onclick="showView('url')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+      </svg>
+      URL / Playlist
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sys-info">
+      <div class="sys-row">
+        <span class="sys-label">Status</span>
+        <span class="sys-val status-ok">&#9679; Online</span>
+      </div>
+      <div class="sys-row">
+        <span class="sys-label">Engine</span>
+        <span class="sys-val">yt-dlp</span>
+      </div>
+      <div class="sys-row">
+        <span class="sys-label">Format</span>
+        <span class="sys-val" id="footer-format-display">MP3 192k</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main-content">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" onclick="toggleSidebar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <span class="page-title" id="page-title">Dashboard</span>
+    </div>
+    <div class="topbar-right">
+      <div class="global-search-wrap">
+        <svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" class="global-search" id="global-search" placeholder="Search music..." onkeydown="handleGlobalSearch(event)" />
+      </div>
+      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- DASHBOARD -->
+  <section class="view active" id="view-dashboard">
+    <div class="stat-cards">
+      <div class="stat-card card-cyan">
+        <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <div class="stat-body"><div class="stat-val" id="stat-library">0</div><div class="stat-label">Library Tracks</div></div>
+        <div class="stat-sub" onclick="showView('library')">Browse library &rarr;</div>
+      </div>
+      <div class="stat-card card-pink">
+        <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+        <div class="stat-body"><div class="stat-val" id="stat-downloads">0</div><div class="stat-label">Downloaded</div></div>
+        <div class="stat-sub" onclick="showView('queue')">View queue &rarr;</div>
+      </div>
+      <div class="stat-card card-purple">
+        <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+        <div class="stat-body"><div class="stat-val" id="stat-size">0 MB</div><div class="stat-label">Storage Used</div></div>
+        <div class="stat-sub" id="stat-format-hint">MP3 &middot; 192kbps</div>
+      </div>
+      <div class="stat-card card-green">
+        <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="stat-body"><div class="stat-val" id="stat-active">0</div><div class="stat-label">Active Jobs</div></div>
+        <div class="stat-sub" onclick="showView('queue')">View jobs &rarr;</div>
+      </div>
+    </div>
+
+    <div class="dash-section">
+      <div class="section-header">
+        <h2>Quick Search</h2><span class="section-hint">Find and download any track</span>
+      </div>
+      <div class="search-bar-large">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="dash-search" placeholder="Artist, song, album..." onkeydown="handleDashSearch(event)" />
+        <button onclick="doSearch(document.getElementById('dash-search').value)">Search</button>
+      </div>
+    </div>
+
+    <div class="dash-section">
+      <div class="section-header">
+        <h2>Recent Library</h2>
+        <a onclick="showView('library')" class="see-all">See all &rarr;</a>
+      </div>
+      <div class="track-grid" id="dash-library-grid">
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <p>Your library is empty.<br/>Search and download tracks to get started.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="view" id="view-search">
+    <div class="search-header">
+      <div class="search-bar-large">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="search-input" placeholder="Search YouTube for music..." onkeydown="handleSearch(event)" />
+        <button id="search-btn" onclick="doSearch(document.getElementById('search-input').value)"><span>Search</span></button>
+      </div>
+    </div>
+
+    <!-- Format / Quality / Batch toolbar -->
+    <div class="search-toolbar">
+      <div class="setting-group">
+        <span class="setting-label">Format</span>
+        <div class="pill-group" id="format-pills">
+          <button class="pill active" data-val="mp3" onclick="setFormat('mp3')">MP3</button>
+          <button class="pill" data-val="flac" onclick="setFormat('flac')">FLAC</button>
+          <button class="pill" data-val="m4a" onclick="setFormat('m4a')">M4A</button>
+          <button class="pill" data-val="ogg" onclick="setFormat('ogg')">OGG</button>
+        </div>
+      </div>
+      <div class="setting-group" id="quality-group">
+        <span class="setting-label">Quality</span>
+        <div class="pill-group" id="quality-pills">
+          <button class="pill" data-val="128" onclick="setQuality('128')">128k</button>
+          <button class="pill active" data-val="192" onclick="setQuality('192')">192k</button>
+          <button class="pill" data-val="320" onclick="setQuality('320')">320k</button>
+        </div>
+      </div>
+      <div class="batch-toolbar" id="batch-toolbar" style="display:none">
+        <button class="batch-btn-secondary" onclick="selectAllResults()">Select All</button>
+        <button class="batch-btn-secondary" onclick="clearSelection()">Clear</button>
+        <button class="batch-btn-primary" onclick="downloadSelected()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:13px;height:13px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download <span id="selected-count">0</span> selected
+        </button>
+      </div>
+    </div>
+
+    <div class="search-results" id="search-results">
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <p>Search for any song, artist, or album above.</p>
+        <p class="hint-text">Results powered by YouTube &mdash; no API key needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section class="view" id="view-library">
+    <div class="section-header mb-4">
+      <h2>Your Library</h2>
+      <button class="btn-outline" onclick="refreshLibrary()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        Refresh
+      </button>
+    </div>
+    <div class="library-grid" id="library-grid">
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <p>No tracks downloaded yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEUE -->
+  <section class="view" id="view-queue">
+    <div class="section-header mb-4">
+      <h2>Download Queue</h2>
+      <span class="section-hint" id="queue-hint">No active downloads</span>
+    </div>
+    <div id="queue-list" class="queue-list">
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <p>No downloads yet. Search for music and hit download!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="view" id="view-history">
+    <div class="section-header mb-4">
+      <h2>Download History</h2>
+      <button class="btn-outline" onclick="refreshHistory()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        Refresh
+      </button>
+    </div>
+    <div id="history-list" class="history-list">
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <p>No download history yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- URL/PLAYLIST -->
+  <section class="view" id="view-url">
+    <div class="section-header mb-4">
+      <h2>URL / Playlist Import</h2>
+      <span class="section-hint">Paste any YouTube link or playlist URL</span>
+    </div>
+    <div class="url-input-card">
+      <div class="url-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="url-icon"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <input type="text" id="url-input" placeholder="https://www.youtube.com/watch?v=... or playlist URL" />
+        <button id="url-fetch-btn" onclick="fetchUrlInfo()">Fetch Info</button>
+      </div>
+      <div class="url-examples">
+        <span class="example-label">Examples:</span>
+        <span class="example-chip">youtube.com/watch?v=...</span>
+        <span class="example-chip">youtube.com/playlist?list=...</span>
+        <span class="example-chip">youtu.be/...</span>
+      </div>
+    </div>
+    <div id="url-result" class="url-result" style="display:none;"></div>
+  </section>
+
+</main>
+
+<!-- PLAYER BAR -->
+<div class="player-bar" id="player-bar" style="display:none;">
+  <div class="player-track">
+    <img class="player-thumb" id="player-thumb" src="" alt="" />
+    <div class="player-meta">
+      <span class="player-title" id="player-title">&mdash;</span>
+      <span class="player-artist" id="player-artist">&mdash;</span>
+    </div>
+  </div>
+  <div class="player-controls">
+    <button class="ctrl-btn" onclick="seekRelative(-10)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg></button>
+    <button class="ctrl-btn play-btn" id="play-btn" onclick="togglePlay()">
+      <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    </button>
+    <button class="ctrl-btn" onclick="seekRelative(10)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg></button>
+    <div class="player-time-wrap">
+      <span class="time-val" id="current-time">0:00</span>
+      <div class="progress-track" onclick="seekTo(event)">
+        <div class="progress-fill" id="progress-fill"></div>
+        <div class="progress-thumb" id="progress-thumb"></div>
+      </div>
+      <span class="time-val" id="total-time">0:00</span>
+    </div>
+  </div>
+  <div class="player-right">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;color:var(--text-muted)"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+    <input type="range" class="vol-slider" id="vol-slider" min="0" max="100" value="80" oninput="setVolume(this.value)" />
+    <button class="ctrl-btn close-player" onclick="closePlayer()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+</div>
+
+<audio id="audio-el"></audio>
+<div class="toast-wrap" id="toast-wrap"></div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
